@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+table {
+  background: black;
+  color: white;
+}
+td {
+  text-align: center;
+}
+input[type=checkbox] {
+  visibility: hidden;
+}
+#clear {
+  background: black;
+  color: white;
+  font-size: 2rem;
+  margin-top: 1rem;
+}
+.button {
+  width: 15px;
+  height: 15px;
+  background: dimgray;
+
+  margin: 10px auto;
+
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  border-radius: 50px;
+
+  position: relative;
+}
+.button label {
+  cursor: pointer;
+  position: absolute;
+  width: 16px;
+  height: 16px
+
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  border-radius: 50px;
+  left: 2px;
+  top: 2px;
+}
+
+.button label:after {
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+  filter: alpha(opacity=0);
+  opacity: 0;
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: red;
+
+  background: -webkit-linear-gradient(top, red 0%, darkred 100%);
+  background: -moz-linear-gradient(top, red 0%, darkred 100%);
+  background: -o-linear-gradient(top, red 0%, darkred 100%);
+  background: -ms-linear-gradient(top, red 0%, darkred 100%);
+  background: linear-gradient(top, red 0%, darkred 100%);
+
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  border-radius: 50px;
+  top: 0;
+  left: 0;
+
+  -webkit-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0,0,0,0.5);
+  -moz-box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0,0,0,0.5);
+  box-shadow: inset 0px 1px 1px white, 0px 1px 3px rgba(0,0,0,0.5);
+}
+
+.button label:hover::after {
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=30)";
+  filter: alpha(opacity=30);
+  opacity: 0.3;
+}
+
+.button input[type=checkbox]:checked + label:after {
+  -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
+  filter: alpha(opacity=100);
+  opacity: 1;
+}
+    </style>
+    <script>
+function clearJumbotron() {
+  var checkboxes = document.getElementsByTagName('input');
+  for (var i = 0; i < checkboxes.length; i++) {
+    checkboxes[i].checked = false;
+  }
+}
+    </script>
+    <!-- Drag select code taken from http://cross-browser.com/x/examples/clickndrag_checkboxes.php -->
+    <script type='text/javascript' src='xgetelementbyid.js'></script>
+    <script type='text/javascript' src='xtableiterate.js'></script>
+    <script type='text/javascript' src='xpreventdefault.js'></script>
+    <script>
+window.onload = function()
+{
+  initCheckBoxes('jumbotron');
+};
+/* Click-n-Drag Checkboxes */
+var gCheckedValue = null;
+function initCheckBoxes(sTblId)
+{
+  xTableIterate(sTblId,
+      function(td, isRow) {
+        if (!isRow) {
+          var cb = td.getElementsByTagName('input');
+          if (cb && cb[0].type.toLowerCase() == 'checkbox') {
+            td.checkBoxObj = cb[0];
+            td.onmousedown = tdOnMouseDown;
+            td.onmouseover = tdOnMouseOver;
+            td.onclick = tdOnClick;
+          }
+        }
+      }
+      );
+}
+function tdOnMouseDown(ev)
+{
+  if (this.checkBoxObj) {
+    gCheckedValue = this.checkBoxObj.checked = !this.checkBoxObj.checked;
+    document.onmouseup = docOnMouseUp;
+    document.onselectstart = docOnSelectStart; // for IE
+    xPreventDefault(ev); // cancel text selection
+  }
+}
+function tdOnMouseOver(ev)
+{
+  if (gCheckedValue != null && this.checkBoxObj) {
+    this.checkBoxObj.checked = gCheckedValue;
+  }
+}
+function docOnMouseUp()
+{
+  document.onmouseup = null;
+  document.onselectstart = null;
+  gCheckedValue = null;
+}
+function tdOnClick()
+{
+  // Cancel a click on the checkbox itself. Let it bubble up to the TD
+  return false;
+}
+function docOnSelectStart(ev)
+{
+  return false; // cancel text selection
+}
+    </script>
+  </head>
+  <body>
+    <h1>Mini Jumbtron scratchpad</h1>
+    <p>Click and drag on a circle to light up more than one</p>
+    <table>
+      <tbody>
+        <tr>
+          <td>&nbsp;</td>
+          <td>x-axis</td>
+          <td>0</td>
+          <td>1</td>
+          <td>2</td>
+          <td>3</td>
+          <td>4</td>
+          <td>5</td>
+          <td>6</td>
+          <td>7</td>
+          <td>8</td>
+          <td>9</td>
+          <td>10</td>
+          <td>11</td>
+          <td>12</td>
+          <td>13</td>
+          <td>14</td>
+          <td>15</td>
+          <td>16</td>
+          <td>17</td>
+          <td>18</td>
+          <td>19</td>
+          <td>20</td>
+          <td>21</td>
+          <td>22</td>
+          <td>23</td>
+          <td>24</td>
+          <td>25</td>
+          <td>26</td>
+          <td>27</td>
+          <td>28</td>
+          <td>29</td>
+          <td>30</td>
+          <td>31</td>
+        </tr>
+        <tr>
+          <td>y-axis</td>
+        </tr>
+        <tr>
+          <td>0</td>
+          <td></td>
+          <td rowspan="32" colspan="32">
+            <table id='jumbotron'>
+              <tbody>
+                <tr>
+                  <td class='button'><input id='x0y0' type='checkbox'><label for='x0y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y0' type='checkbox'><label for='x1y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y0' type='checkbox'><label for='x2y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y0' type='checkbox'><label for='x3y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y0' type='checkbox'><label for='x4y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y0' type='checkbox'><label for='x5y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y0' type='checkbox'><label for='x6y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y0' type='checkbox'><label for='x7y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y0' type='checkbox'><label for='x8y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y0' type='checkbox'><label for='x9y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y0' type='checkbox'><label for='x10y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y0' type='checkbox'><label for='x11y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y0' type='checkbox'><label for='x12y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y0' type='checkbox'><label for='x13y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y0' type='checkbox'><label for='x14y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y0' type='checkbox'><label for='x15y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y0' type='checkbox'><label for='x16y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y0' type='checkbox'><label for='x17y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y0' type='checkbox'><label for='x18y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y0' type='checkbox'><label for='x19y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y0' type='checkbox'><label for='x20y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y0' type='checkbox'><label for='x21y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y0' type='checkbox'><label for='x22y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y0' type='checkbox'><label for='x23y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y0' type='checkbox'><label for='x24y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y0' type='checkbox'><label for='x25y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y0' type='checkbox'><label for='x26y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y0' type='checkbox'><label for='x27y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y0' type='checkbox'><label for='x28y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y0' type='checkbox'><label for='x29y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y0' type='checkbox'><label for='x30y0'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y0' type='checkbox'><label for='x31y0'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y1' type='checkbox'><label for='x0y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y1' type='checkbox'><label for='x1y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y1' type='checkbox'><label for='x2y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y1' type='checkbox'><label for='x3y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y1' type='checkbox'><label for='x4y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y1' type='checkbox'><label for='x5y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y1' type='checkbox'><label for='x6y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y1' type='checkbox'><label for='x7y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y1' type='checkbox'><label for='x8y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y1' type='checkbox'><label for='x9y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y1' type='checkbox'><label for='x10y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y1' type='checkbox'><label for='x11y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y1' type='checkbox'><label for='x12y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y1' type='checkbox'><label for='x13y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y1' type='checkbox'><label for='x14y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y1' type='checkbox'><label for='x15y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y1' type='checkbox'><label for='x16y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y1' type='checkbox'><label for='x17y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y1' type='checkbox'><label for='x18y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y1' type='checkbox'><label for='x19y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y1' type='checkbox'><label for='x20y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y1' type='checkbox'><label for='x21y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y1' type='checkbox'><label for='x22y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y1' type='checkbox'><label for='x23y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y1' type='checkbox'><label for='x24y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y1' type='checkbox'><label for='x25y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y1' type='checkbox'><label for='x26y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y1' type='checkbox'><label for='x27y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y1' type='checkbox'><label for='x28y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y1' type='checkbox'><label for='x29y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y1' type='checkbox'><label for='x30y1'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y1' type='checkbox'><label for='x31y1'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y2' type='checkbox'><label for='x0y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y2' type='checkbox'><label for='x1y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y2' type='checkbox'><label for='x2y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y2' type='checkbox'><label for='x3y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y2' type='checkbox'><label for='x4y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y2' type='checkbox'><label for='x5y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y2' type='checkbox'><label for='x6y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y2' type='checkbox'><label for='x7y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y2' type='checkbox'><label for='x8y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y2' type='checkbox'><label for='x9y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y2' type='checkbox'><label for='x10y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y2' type='checkbox'><label for='x11y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y2' type='checkbox'><label for='x12y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y2' type='checkbox'><label for='x13y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y2' type='checkbox'><label for='x14y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y2' type='checkbox'><label for='x15y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y2' type='checkbox'><label for='x16y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y2' type='checkbox'><label for='x17y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y2' type='checkbox'><label for='x18y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y2' type='checkbox'><label for='x19y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y2' type='checkbox'><label for='x20y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y2' type='checkbox'><label for='x21y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y2' type='checkbox'><label for='x22y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y2' type='checkbox'><label for='x23y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y2' type='checkbox'><label for='x24y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y2' type='checkbox'><label for='x25y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y2' type='checkbox'><label for='x26y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y2' type='checkbox'><label for='x27y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y2' type='checkbox'><label for='x28y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y2' type='checkbox'><label for='x29y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y2' type='checkbox'><label for='x30y2'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y2' type='checkbox'><label for='x31y2'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y3' type='checkbox'><label for='x0y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y3' type='checkbox'><label for='x1y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y3' type='checkbox'><label for='x2y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y3' type='checkbox'><label for='x3y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y3' type='checkbox'><label for='x4y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y3' type='checkbox'><label for='x5y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y3' type='checkbox'><label for='x6y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y3' type='checkbox'><label for='x7y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y3' type='checkbox'><label for='x8y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y3' type='checkbox'><label for='x9y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y3' type='checkbox'><label for='x10y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y3' type='checkbox'><label for='x11y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y3' type='checkbox'><label for='x12y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y3' type='checkbox'><label for='x13y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y3' type='checkbox'><label for='x14y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y3' type='checkbox'><label for='x15y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y3' type='checkbox'><label for='x16y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y3' type='checkbox'><label for='x17y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y3' type='checkbox'><label for='x18y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y3' type='checkbox'><label for='x19y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y3' type='checkbox'><label for='x20y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y3' type='checkbox'><label for='x21y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y3' type='checkbox'><label for='x22y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y3' type='checkbox'><label for='x23y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y3' type='checkbox'><label for='x24y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y3' type='checkbox'><label for='x25y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y3' type='checkbox'><label for='x26y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y3' type='checkbox'><label for='x27y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y3' type='checkbox'><label for='x28y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y3' type='checkbox'><label for='x29y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y3' type='checkbox'><label for='x30y3'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y3' type='checkbox'><label for='x31y3'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y4' type='checkbox'><label for='x0y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y4' type='checkbox'><label for='x1y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y4' type='checkbox'><label for='x2y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y4' type='checkbox'><label for='x3y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y4' type='checkbox'><label for='x4y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y4' type='checkbox'><label for='x5y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y4' type='checkbox'><label for='x6y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y4' type='checkbox'><label for='x7y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y4' type='checkbox'><label for='x8y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y4' type='checkbox'><label for='x9y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y4' type='checkbox'><label for='x10y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y4' type='checkbox'><label for='x11y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y4' type='checkbox'><label for='x12y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y4' type='checkbox'><label for='x13y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y4' type='checkbox'><label for='x14y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y4' type='checkbox'><label for='x15y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y4' type='checkbox'><label for='x16y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y4' type='checkbox'><label for='x17y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y4' type='checkbox'><label for='x18y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y4' type='checkbox'><label for='x19y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y4' type='checkbox'><label for='x20y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y4' type='checkbox'><label for='x21y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y4' type='checkbox'><label for='x22y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y4' type='checkbox'><label for='x23y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y4' type='checkbox'><label for='x24y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y4' type='checkbox'><label for='x25y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y4' type='checkbox'><label for='x26y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y4' type='checkbox'><label for='x27y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y4' type='checkbox'><label for='x28y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y4' type='checkbox'><label for='x29y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y4' type='checkbox'><label for='x30y4'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y4' type='checkbox'><label for='x31y4'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y5' type='checkbox'><label for='x0y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y5' type='checkbox'><label for='x1y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y5' type='checkbox'><label for='x2y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y5' type='checkbox'><label for='x3y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y5' type='checkbox'><label for='x4y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y5' type='checkbox'><label for='x5y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y5' type='checkbox'><label for='x6y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y5' type='checkbox'><label for='x7y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y5' type='checkbox'><label for='x8y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y5' type='checkbox'><label for='x9y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y5' type='checkbox'><label for='x10y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y5' type='checkbox'><label for='x11y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y5' type='checkbox'><label for='x12y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y5' type='checkbox'><label for='x13y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y5' type='checkbox'><label for='x14y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y5' type='checkbox'><label for='x15y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y5' type='checkbox'><label for='x16y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y5' type='checkbox'><label for='x17y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y5' type='checkbox'><label for='x18y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y5' type='checkbox'><label for='x19y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y5' type='checkbox'><label for='x20y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y5' type='checkbox'><label for='x21y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y5' type='checkbox'><label for='x22y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y5' type='checkbox'><label for='x23y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y5' type='checkbox'><label for='x24y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y5' type='checkbox'><label for='x25y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y5' type='checkbox'><label for='x26y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y5' type='checkbox'><label for='x27y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y5' type='checkbox'><label for='x28y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y5' type='checkbox'><label for='x29y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y5' type='checkbox'><label for='x30y5'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y5' type='checkbox'><label for='x31y5'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y6' type='checkbox'><label for='x0y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y6' type='checkbox'><label for='x1y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y6' type='checkbox'><label for='x2y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y6' type='checkbox'><label for='x3y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y6' type='checkbox'><label for='x4y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y6' type='checkbox'><label for='x5y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y6' type='checkbox'><label for='x6y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y6' type='checkbox'><label for='x7y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y6' type='checkbox'><label for='x8y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y6' type='checkbox'><label for='x9y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y6' type='checkbox'><label for='x10y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y6' type='checkbox'><label for='x11y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y6' type='checkbox'><label for='x12y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y6' type='checkbox'><label for='x13y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y6' type='checkbox'><label for='x14y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y6' type='checkbox'><label for='x15y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y6' type='checkbox'><label for='x16y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y6' type='checkbox'><label for='x17y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y6' type='checkbox'><label for='x18y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y6' type='checkbox'><label for='x19y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y6' type='checkbox'><label for='x20y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y6' type='checkbox'><label for='x21y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y6' type='checkbox'><label for='x22y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y6' type='checkbox'><label for='x23y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y6' type='checkbox'><label for='x24y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y6' type='checkbox'><label for='x25y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y6' type='checkbox'><label for='x26y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y6' type='checkbox'><label for='x27y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y6' type='checkbox'><label for='x28y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y6' type='checkbox'><label for='x29y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y6' type='checkbox'><label for='x30y6'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y6' type='checkbox'><label for='x31y6'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y7' type='checkbox'><label for='x0y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y7' type='checkbox'><label for='x1y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y7' type='checkbox'><label for='x2y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y7' type='checkbox'><label for='x3y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y7' type='checkbox'><label for='x4y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y7' type='checkbox'><label for='x5y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y7' type='checkbox'><label for='x6y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y7' type='checkbox'><label for='x7y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y7' type='checkbox'><label for='x8y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y7' type='checkbox'><label for='x9y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y7' type='checkbox'><label for='x10y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y7' type='checkbox'><label for='x11y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y7' type='checkbox'><label for='x12y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y7' type='checkbox'><label for='x13y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y7' type='checkbox'><label for='x14y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y7' type='checkbox'><label for='x15y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y7' type='checkbox'><label for='x16y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y7' type='checkbox'><label for='x17y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y7' type='checkbox'><label for='x18y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y7' type='checkbox'><label for='x19y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y7' type='checkbox'><label for='x20y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y7' type='checkbox'><label for='x21y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y7' type='checkbox'><label for='x22y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y7' type='checkbox'><label for='x23y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y7' type='checkbox'><label for='x24y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y7' type='checkbox'><label for='x25y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y7' type='checkbox'><label for='x26y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y7' type='checkbox'><label for='x27y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y7' type='checkbox'><label for='x28y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y7' type='checkbox'><label for='x29y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y7' type='checkbox'><label for='x30y7'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y7' type='checkbox'><label for='x31y7'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y8' type='checkbox'><label for='x0y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y8' type='checkbox'><label for='x1y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y8' type='checkbox'><label for='x2y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y8' type='checkbox'><label for='x3y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y8' type='checkbox'><label for='x4y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y8' type='checkbox'><label for='x5y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y8' type='checkbox'><label for='x6y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y8' type='checkbox'><label for='x7y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y8' type='checkbox'><label for='x8y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y8' type='checkbox'><label for='x9y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y8' type='checkbox'><label for='x10y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y8' type='checkbox'><label for='x11y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y8' type='checkbox'><label for='x12y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y8' type='checkbox'><label for='x13y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y8' type='checkbox'><label for='x14y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y8' type='checkbox'><label for='x15y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y8' type='checkbox'><label for='x16y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y8' type='checkbox'><label for='x17y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y8' type='checkbox'><label for='x18y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y8' type='checkbox'><label for='x19y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y8' type='checkbox'><label for='x20y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y8' type='checkbox'><label for='x21y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y8' type='checkbox'><label for='x22y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y8' type='checkbox'><label for='x23y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y8' type='checkbox'><label for='x24y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y8' type='checkbox'><label for='x25y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y8' type='checkbox'><label for='x26y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y8' type='checkbox'><label for='x27y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y8' type='checkbox'><label for='x28y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y8' type='checkbox'><label for='x29y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y8' type='checkbox'><label for='x30y8'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y8' type='checkbox'><label for='x31y8'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y9' type='checkbox'><label for='x0y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y9' type='checkbox'><label for='x1y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y9' type='checkbox'><label for='x2y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y9' type='checkbox'><label for='x3y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y9' type='checkbox'><label for='x4y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y9' type='checkbox'><label for='x5y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y9' type='checkbox'><label for='x6y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y9' type='checkbox'><label for='x7y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y9' type='checkbox'><label for='x8y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y9' type='checkbox'><label for='x9y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y9' type='checkbox'><label for='x10y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y9' type='checkbox'><label for='x11y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y9' type='checkbox'><label for='x12y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y9' type='checkbox'><label for='x13y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y9' type='checkbox'><label for='x14y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y9' type='checkbox'><label for='x15y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y9' type='checkbox'><label for='x16y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y9' type='checkbox'><label for='x17y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y9' type='checkbox'><label for='x18y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y9' type='checkbox'><label for='x19y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y9' type='checkbox'><label for='x20y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y9' type='checkbox'><label for='x21y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y9' type='checkbox'><label for='x22y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y9' type='checkbox'><label for='x23y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y9' type='checkbox'><label for='x24y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y9' type='checkbox'><label for='x25y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y9' type='checkbox'><label for='x26y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y9' type='checkbox'><label for='x27y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y9' type='checkbox'><label for='x28y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y9' type='checkbox'><label for='x29y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y9' type='checkbox'><label for='x30y9'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y9' type='checkbox'><label for='x31y9'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y10' type='checkbox'><label for='x0y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y10' type='checkbox'><label for='x1y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y10' type='checkbox'><label for='x2y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y10' type='checkbox'><label for='x3y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y10' type='checkbox'><label for='x4y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y10' type='checkbox'><label for='x5y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y10' type='checkbox'><label for='x6y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y10' type='checkbox'><label for='x7y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y10' type='checkbox'><label for='x8y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y10' type='checkbox'><label for='x9y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y10' type='checkbox'><label for='x10y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y10' type='checkbox'><label for='x11y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y10' type='checkbox'><label for='x12y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y10' type='checkbox'><label for='x13y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y10' type='checkbox'><label for='x14y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y10' type='checkbox'><label for='x15y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y10' type='checkbox'><label for='x16y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y10' type='checkbox'><label for='x17y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y10' type='checkbox'><label for='x18y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y10' type='checkbox'><label for='x19y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y10' type='checkbox'><label for='x20y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y10' type='checkbox'><label for='x21y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y10' type='checkbox'><label for='x22y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y10' type='checkbox'><label for='x23y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y10' type='checkbox'><label for='x24y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y10' type='checkbox'><label for='x25y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y10' type='checkbox'><label for='x26y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y10' type='checkbox'><label for='x27y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y10' type='checkbox'><label for='x28y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y10' type='checkbox'><label for='x29y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y10' type='checkbox'><label for='x30y10'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y10' type='checkbox'><label for='x31y10'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y11' type='checkbox'><label for='x0y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y11' type='checkbox'><label for='x1y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y11' type='checkbox'><label for='x2y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y11' type='checkbox'><label for='x3y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y11' type='checkbox'><label for='x4y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y11' type='checkbox'><label for='x5y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y11' type='checkbox'><label for='x6y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y11' type='checkbox'><label for='x7y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y11' type='checkbox'><label for='x8y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y11' type='checkbox'><label for='x9y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y11' type='checkbox'><label for='x10y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y11' type='checkbox'><label for='x11y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y11' type='checkbox'><label for='x12y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y11' type='checkbox'><label for='x13y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y11' type='checkbox'><label for='x14y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y11' type='checkbox'><label for='x15y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y11' type='checkbox'><label for='x16y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y11' type='checkbox'><label for='x17y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y11' type='checkbox'><label for='x18y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y11' type='checkbox'><label for='x19y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y11' type='checkbox'><label for='x20y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y11' type='checkbox'><label for='x21y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y11' type='checkbox'><label for='x22y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y11' type='checkbox'><label for='x23y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y11' type='checkbox'><label for='x24y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y11' type='checkbox'><label for='x25y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y11' type='checkbox'><label for='x26y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y11' type='checkbox'><label for='x27y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y11' type='checkbox'><label for='x28y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y11' type='checkbox'><label for='x29y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y11' type='checkbox'><label for='x30y11'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y11' type='checkbox'><label for='x31y11'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y12' type='checkbox'><label for='x0y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y12' type='checkbox'><label for='x1y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y12' type='checkbox'><label for='x2y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y12' type='checkbox'><label for='x3y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y12' type='checkbox'><label for='x4y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y12' type='checkbox'><label for='x5y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y12' type='checkbox'><label for='x6y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y12' type='checkbox'><label for='x7y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y12' type='checkbox'><label for='x8y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y12' type='checkbox'><label for='x9y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y12' type='checkbox'><label for='x10y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y12' type='checkbox'><label for='x11y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y12' type='checkbox'><label for='x12y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y12' type='checkbox'><label for='x13y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y12' type='checkbox'><label for='x14y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y12' type='checkbox'><label for='x15y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y12' type='checkbox'><label for='x16y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y12' type='checkbox'><label for='x17y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y12' type='checkbox'><label for='x18y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y12' type='checkbox'><label for='x19y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y12' type='checkbox'><label for='x20y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y12' type='checkbox'><label for='x21y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y12' type='checkbox'><label for='x22y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y12' type='checkbox'><label for='x23y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y12' type='checkbox'><label for='x24y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y12' type='checkbox'><label for='x25y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y12' type='checkbox'><label for='x26y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y12' type='checkbox'><label for='x27y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y12' type='checkbox'><label for='x28y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y12' type='checkbox'><label for='x29y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y12' type='checkbox'><label for='x30y12'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y12' type='checkbox'><label for='x31y12'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y13' type='checkbox'><label for='x0y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y13' type='checkbox'><label for='x1y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y13' type='checkbox'><label for='x2y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y13' type='checkbox'><label for='x3y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y13' type='checkbox'><label for='x4y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y13' type='checkbox'><label for='x5y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y13' type='checkbox'><label for='x6y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y13' type='checkbox'><label for='x7y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y13' type='checkbox'><label for='x8y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y13' type='checkbox'><label for='x9y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y13' type='checkbox'><label for='x10y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y13' type='checkbox'><label for='x11y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y13' type='checkbox'><label for='x12y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y13' type='checkbox'><label for='x13y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y13' type='checkbox'><label for='x14y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y13' type='checkbox'><label for='x15y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y13' type='checkbox'><label for='x16y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y13' type='checkbox'><label for='x17y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y13' type='checkbox'><label for='x18y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y13' type='checkbox'><label for='x19y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y13' type='checkbox'><label for='x20y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y13' type='checkbox'><label for='x21y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y13' type='checkbox'><label for='x22y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y13' type='checkbox'><label for='x23y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y13' type='checkbox'><label for='x24y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y13' type='checkbox'><label for='x25y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y13' type='checkbox'><label for='x26y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y13' type='checkbox'><label for='x27y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y13' type='checkbox'><label for='x28y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y13' type='checkbox'><label for='x29y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y13' type='checkbox'><label for='x30y13'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y13' type='checkbox'><label for='x31y13'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y14' type='checkbox'><label for='x0y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y14' type='checkbox'><label for='x1y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y14' type='checkbox'><label for='x2y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y14' type='checkbox'><label for='x3y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y14' type='checkbox'><label for='x4y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y14' type='checkbox'><label for='x5y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y14' type='checkbox'><label for='x6y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y14' type='checkbox'><label for='x7y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y14' type='checkbox'><label for='x8y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y14' type='checkbox'><label for='x9y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y14' type='checkbox'><label for='x10y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y14' type='checkbox'><label for='x11y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y14' type='checkbox'><label for='x12y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y14' type='checkbox'><label for='x13y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y14' type='checkbox'><label for='x14y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y14' type='checkbox'><label for='x15y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y14' type='checkbox'><label for='x16y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y14' type='checkbox'><label for='x17y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y14' type='checkbox'><label for='x18y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y14' type='checkbox'><label for='x19y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y14' type='checkbox'><label for='x20y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y14' type='checkbox'><label for='x21y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y14' type='checkbox'><label for='x22y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y14' type='checkbox'><label for='x23y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y14' type='checkbox'><label for='x24y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y14' type='checkbox'><label for='x25y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y14' type='checkbox'><label for='x26y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y14' type='checkbox'><label for='x27y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y14' type='checkbox'><label for='x28y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y14' type='checkbox'><label for='x29y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y14' type='checkbox'><label for='x30y14'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y14' type='checkbox'><label for='x31y14'>&nbsp;</label></td>
+                </tr>
+                <tr>
+                  <td class='button'><input id='x0y15' type='checkbox'><label for='x0y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x1y15' type='checkbox'><label for='x1y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x2y15' type='checkbox'><label for='x2y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x3y15' type='checkbox'><label for='x3y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x4y15' type='checkbox'><label for='x4y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x5y15' type='checkbox'><label for='x5y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x6y15' type='checkbox'><label for='x6y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x7y15' type='checkbox'><label for='x7y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x8y15' type='checkbox'><label for='x8y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x9y15' type='checkbox'><label for='x9y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x10y15' type='checkbox'><label for='x10y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x11y15' type='checkbox'><label for='x11y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x12y15' type='checkbox'><label for='x12y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x13y15' type='checkbox'><label for='x13y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x14y15' type='checkbox'><label for='x14y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x15y15' type='checkbox'><label for='x15y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x16y15' type='checkbox'><label for='x16y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x17y15' type='checkbox'><label for='x17y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x18y15' type='checkbox'><label for='x18y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x19y15' type='checkbox'><label for='x19y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x20y15' type='checkbox'><label for='x20y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x21y15' type='checkbox'><label for='x21y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x22y15' type='checkbox'><label for='x22y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x23y15' type='checkbox'><label for='x23y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x24y15' type='checkbox'><label for='x24y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x25y15' type='checkbox'><label for='x25y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x26y15' type='checkbox'><label for='x26y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x27y15' type='checkbox'><label for='x27y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x28y15' type='checkbox'><label for='x28y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x29y15' type='checkbox'><label for='x29y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x30y15' type='checkbox'><label for='x30y15'>&nbsp;</label></td>
+                  <td class='button'><input id='x31y15' type='checkbox'><label for='x31y15'>&nbsp;</label></td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+        </tr>
+        <tr><td>1</td></tr>
+        <tr><td>2</td></tr>
+        <tr><td>3</td></tr>
+        <tr><td>4</td></tr>
+        <tr><td>5</td></tr>
+        <tr><td>6</td></tr>
+        <tr><td>7</td></tr>
+        <tr><td>8</td></tr>
+        <tr><td>9</td></tr>
+        <tr><td>10</td></tr>
+        <tr><td>11</td></tr>
+        <tr><td>12</td></tr>
+        <tr><td>13</td></tr>
+        <tr><td>14</td></tr>
+        <tr><td>15</td></tr>
+      </tbody>
+    </table>
+    <button id="clear" onclick="clearJumbotron();">CLEAR</button>
+  </body>
+</html>
