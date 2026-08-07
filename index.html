@@ -98,9 +98,42 @@ function clearJumbotron() {
 }
     </script>
     <!-- Drag select code taken from http://cross-browser.com/x/examples/clickndrag_checkboxes.php -->
-    <script type='text/javascript' src='xgetelementbyid.js'></script>
-    <script type='text/javascript' src='xtableiterate.js'></script>
-    <script type='text/javascript' src='xpreventdefault.js'></script>
+    <script type='text/javascript'>
+// xGetElementById r2, Copyright 2001-2007 Michael Foster (Cross-Browser.com)
+// Part of X, a Cross-Browser Javascript Library, Distributed under the terms of the GNU LGPL
+function xGetElementById(e)
+{
+  if (typeof(e) == 'string') {
+    if (document.getElementById) e = document.getElementById(e);
+    else if (document.all) e = document.all[e];
+    else e = null;
+  }
+  return e;
+}
+
+// xTableIterate r1, Copyright 2004-2007 Michael Foster (Cross-Browser.com)
+// Part of X, a Cross-Browser Javascript Library, Distributed under the terms of the GNU LGPL
+function xTableIterate(sec, fnCallback, data)
+{
+  var r, c;
+  sec = xGetElementById(sec);
+  if (!sec || !fnCallback) { return; }
+  for (r = 0; r < sec.rows.length; ++r) {
+    if (false == fnCallback(sec.rows[r], true, r, c, data)) { return; }
+    for (c = 0; c < sec.rows[r].cells.length; ++c) {
+      if (false == fnCallback(sec.rows[r].cells[c], false, r, c, data)) { return; }
+    }
+  }
+}
+
+// xPreventDefault r1, Copyright 2004-2007 Michael Foster (Cross-Browser.com)
+// Part of X, a Cross-Browser Javascript Library, Distributed under the terms of the GNU LGPL
+function xPreventDefault(e)
+{
+  if (e && e.preventDefault) e.preventDefault();
+  else if (window.event) window.event.returnValue = false;
+}
+    </script>
     <script>
 window.onload = function()
 {
